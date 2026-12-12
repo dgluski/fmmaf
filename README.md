@@ -90,4 +90,148 @@ Le score prend en compte :
 
 La rotation combine deux indicateurs :
 
-- Le nombre de sélections : moins un officiel
+- Le nombre de sélections : moins un officiel a été sélectionné, meilleur est son score.
+- L'écart en jours : plus sa dernière sélection est éloignée de l'événement, meilleur est son score.
+
+La pondération actuelle est de 50 % pour chacun de ces deux indicateurs.
+
+La valeur peut être modifiée avec :
+
+`POIDS_ECART_DANS_ROTATION`
+
+## 👥 Postes et niveaux autorisés
+
+Les classements sont générés séparément pour chaque poste.
+
+| Poste | Niveaux autorisés |
+|---|---|
+| Arbitre | N3 |
+| Juge | N3, N2 |
+| Inspecteur | N1, N2 |
+| Scorekeeper | N1, N2 |
+| Timekeeper | N1, N2 |
+| Pit | N1, N2 |
+
+## 📁 Sources de données
+
+Le script utilise plusieurs Google Sheets :
+
+| Source | Onglet | Informations récupérées |
+|---|---|---|
+| Base des officiels | `Feuille1` | Nom, zone, niveau, certification |
+| Évaluations | `avg_evaluation` | Notes moyennes par poste |
+| Historique des sélections | `avg_combats` | Nombre de sélections et dates |
+| Modèle de classement | Plusieurs onglets | Structure du fichier généré |
+
+Les identifiants des classeurs sont configurés directement dans le script.
+
+## 🚀 Installation et configuration
+
+### 1. Prérequis
+
+- Un compte Google.
+- Un Google Sheets contenant le calendrier des événements.
+- L'accès aux différentes bases de données.
+- Un modèle Google Sheets de classement.
+- Un dossier Google Drive destiné à recevoir les fichiers générés.
+
+### 2. Installation du script
+
+1. Ouvrir le Google Sheets contenant le calendrier.
+2. Aller dans **Extensions → Apps Script**.
+3. Copier le contenu du script dans l'éditeur.
+4. Enregistrer le projet.
+
+### 3. Configuration
+
+Les paramètres principaux sont regroupés au début du script :
+
+- `SS_OFFICIELS_ID` : identifiant de la base des officiels.
+- `SS_EVAL_ID` : identifiant de la base des évaluations.
+- `SS_COMBATS_ID` : identifiant de l'historique des sélections.
+- `TEMPLATE_ID` : identifiant du modèle de classement.
+- `DOSSIER_SORTIE_ID` : identifiant du dossier de destination.
+
+Il est également possible de modifier :
+- Les lignes et colonnes utilisées dans le calendrier.
+- Les niveaux autorisés par poste.
+- Le nombre de lignes traitées.
+- Les paramètres de pondération du classement.
+
+**Attention :** les identifiants doivent correspondre à des fichiers auxquels le compte exécutant le script a accès.
+
+### 4. Activation des services Google
+
+Le script utilise les services suivants :
+
+- Google Apps Script Spreadsheet Service (`SpreadsheetApp`).
+- Google Drive Service (`DriveApp`).
+- Google Sheets API avancée (`Sheets`).
+
+Le service Google Sheets API avancé doit être activé dans le projet Apps Script.
+
+## ▶️ Utilisation
+
+Trois fonctions permettent de lancer la génération des classements :
+
+| Fonction | Colonne de départ |
+|---|---|
+| `novembre_event_1_new()` | 3 |
+| `novembre_event_2_new()` | 8 |
+| `novembre_event_3_new()` | 13 |
+
+Chaque fonction lance le traitement de l'événement correspondant dans le calendrier.
+
+Une fenêtre indique que le traitement est en cours, puis une seconde fenêtre propose un lien vers le fichier généré.
+
+## 📄 Structure du fichier généré
+
+Le fichier de sortie contient un onglet par poste :
+
+- `arbitre`
+- `juge`
+- `inspecteur`
+- `scorekeeper`
+- `timekeeper`
+- `pit`
+- `recap`
+
+Chaque classement contient les colonnes suivantes :
+
+| Colonne | Contenu |
+|---|---|
+| select | Sélection de l'officiel (oui/non) |
+| officiel | Nom de l'officiel |
+| score | Score final sur 100 |
+| zone | Zone géographique |
+| evaluation | Note moyenne |
+| rotation (sél. \| écart) | Nombre de sélections et écart en jours |
+| certification | Présence de la certification requise |
+
+Une mise en forme conditionnelle permet de visualiser les scores :
+- Rouge : score faible.
+- Jaune : score intermédiaire.
+- Vert : score élevé.
+
+## ⚠️ Points d'attention
+
+- Les noms des officiels doivent être cohérents entre les différentes bases de données.
+- Les noms des onglets doivent correspondre à ceux définis dans le script.
+- La date de l'événement doit être renseignée dans le calendrier.
+- En l'absence de date d'événement ou d'historique exploitable, un écart par défaut de 183 jours est utilisé.
+- Le script traite actuellement 60 lignes d'officiels (lignes 10 à 69).
+- Le mode `coeff_3+` impose la présence d'une note pour le poste concerné.
+- Les paramètres et identifiants des fichiers sont actuellement configurés directement dans le code.
+
+## 🛠️ Technologies utilisées
+
+- JavaScript
+- Google Apps Script
+- Google Sheets
+- Google Drive
+- Google Sheets API
+
+## 📌 État du projet
+
+Projet d'automatisation de la génération des classements d'officiels à partir de données centralisées dans Google Sheets.
+
