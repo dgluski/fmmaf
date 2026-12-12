@@ -83,7 +83,7 @@ Le score prend en compte :
 - La correspondance géographique.
 - La note moyenne sur 5.
 - Le nombre de sélections.
-- L'écart en jours depuis la sélection la plus proche de la date de l'événement.
+- Nombre de jours entre la derniere (ou prochaine) activité et l'evenement sur lequel postule l'officiel (periode sans activité)
 - La certification.
 
 ### Calcul de la rotation
@@ -91,7 +91,7 @@ Le score prend en compte :
 La rotation combine deux indicateurs :
 
 - Le nombre de sélections : moins un officiel a été sélectionné, meilleur est son score.
-- L'écart en jours : plus sa dernière sélection est éloignée de l'événement, meilleur est son score.
+- L'écart en jours entre la dernière (ou prochaine) activité et l'évènement sur lequel postule l'officiel (période sans activité)
 
 La pondération actuelle est de 50 % pour chacun de ces deux indicateurs.
 
